@@ -1,0 +1,2116 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ГТО «Первая помощь» — Альметьевский политехнический техникум</title>
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    
+    body {
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        background: #f3f4f6;
+        color: #1f2937;
+        line-height: 1.6;
+    }
+    
+    /* HEADER */
+    .header {
+        background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%);
+        color: white;
+        padding: 16px 32px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        position: sticky;
+        top: 0;
+        z-index: 100;
+    }
+    
+    .logo {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-weight: 700;
+        font-size: 18px;
+    }
+    
+    .logo-icon {
+        width: 40px;
+        height: 40px;
+        background: white;
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 24px;
+    }
+    
+    .logo-subtitle {
+        font-size: 12px;
+        font-weight: 400;
+        opacity: 0.9;
+    }
+    
+    .header-right {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+    
+    .user-info {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        background: rgba(255,255,255,0.15);
+        padding: 6px 14px;
+        border-radius: 20px;
+        font-size: 14px;
+    }
+    
+    .user-avatar {
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        background: white;
+        color: #dc2626;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        font-size: 13px;
+    }
+    
+    .role-switch {
+        display: flex;
+        background: rgba(255,255,255,0.15);
+        border-radius: 8px;
+        padding: 4px;
+    }
+    
+    .role-btn {
+        padding: 8px 14px;
+        border: none;
+        background: transparent;
+        color: white;
+        cursor: pointer;
+        border-radius: 6px;
+        font-size: 13px;
+        font-weight: 500;
+        transition: all 0.2s;
+        white-space: nowrap;
+    }
+    
+    .role-btn.active {
+        background: white;
+        color: #dc2626;
+    }
+    
+    .burger {
+        display: none;
+        background: transparent;
+        border: none;
+        color: white;
+        font-size: 24px;
+        cursor: pointer;
+        padding: 4px 8px;
+    }
+    
+    /* LAYOUT */
+    .layout {
+        display: grid;
+        grid-template-columns: 260px 1fr;
+        min-height: calc(100vh - 72px);
+    }
+    
+    .sidebar {
+        background: white;
+        padding: 24px 16px;
+        border-right: 1px solid #e5e7eb;
+    }
+    
+    .sidebar-menu {
+        list-style: none;
+    }
+    
+    .sidebar-menu li {
+        margin-bottom: 4px;
+    }
+    
+    .sidebar-menu a {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 12px 16px;
+        color: #4b5563;
+        text-decoration: none;
+        border-radius: 8px;
+        font-size: 14px;
+        transition: all 0.2s;
+    }
+    
+    .sidebar-menu a:hover {
+        background: #fef2f2;
+        color: #dc2626;
+    }
+    
+    .sidebar-menu a.active {
+        background: #dc2626;
+        color: white;
+    }
+    
+    .sidebar-menu .icon {
+        font-size: 18px;
+    }
+    
+    /* MAIN */
+    .main {
+        padding: 32px;
+        overflow-y: auto;
+    }
+    
+    .page-title {
+        font-size: 28px;
+        font-weight: 700;
+        margin-bottom: 8px;
+        color: #111827;
+    }
+    
+    .page-subtitle {
+        color: #6b7280;
+        margin-bottom: 32px;
+    }
+    
+    /* HERO CARD (STUDENT) */
+    .hero {
+        background: linear-gradient(135deg, #fef2f2 0%, #fee2e2 100%);
+        border: 2px solid #fecaca;
+        border-radius: 16px;
+        padding: 32px;
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 32px;
+        align-items: center;
+        margin-bottom: 32px;
+    }
+    
+    .hero-content h2 {
+        font-size: 22px;
+        margin-bottom: 8px;
+        color: #991b1b;
+    }
+    
+    .hero-content p {
+        color: #7f1d1d;
+        margin-bottom: 16px;
+    }
+    
+    .progress-bar {
+        background: white;
+        height: 12px;
+        border-radius: 6px;
+        overflow: hidden;
+        margin-bottom: 8px;
+    }
+    
+    .progress-fill {
+        height: 100%;
+        background: linear-gradient(90deg, #dc2626, #ef4444);
+        border-radius: 6px;
+        transition: width 0.5s;
+    }
+    
+    .progress-text {
+        font-size: 14px;
+        color: #6b7280;
+    }
+    
+    .progress-text strong {
+        color: #dc2626;
+    }
+    
+    /* BADGE */
+    .badge-container {
+        text-align: center;
+    }
+    
+    .badge {
+        width: 140px;
+        height: 140px;
+        border-radius: 50%;
+        background: radial-gradient(circle at 30% 30%, #fbbf24, #f59e0b, #d97706);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 64px;
+        box-shadow: 0 8px 24px rgba(217, 119, 6, 0.4), inset 0 -4px 8px rgba(0,0,0,0.2);
+        position: relative;
+        margin: 0 auto 12px;
+        border: 6px solid white;
+    }
+    
+    .badge.locked {
+        background: radial-gradient(circle at 30% 30%, #d1d5db, #9ca3af, #6b7280);
+        box-shadow: 0 8px 24px rgba(107, 114, 128, 0.3), inset 0 -4px 8px rgba(0,0,0,0.2);
+        filter: grayscale(0.3);
+    }
+    
+    .badge-label {
+        font-size: 14px;
+        font-weight: 600;
+        color: #1f2937;
+    }
+    
+    .badge-status {
+        display: inline-block;
+        padding: 4px 12px;
+        border-radius: 12px;
+        font-size: 12px;
+        font-weight: 600;
+        margin-top: 8px;
+    }
+    
+    .badge-status.pending {
+        background: #fef3c7;
+        color: #92400e;
+    }
+    
+    /* SECTION */
+    .section-title {
+        font-size: 18px;
+        font-weight: 700;
+        margin-bottom: 16px;
+        color: #111827;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+    
+    /* MODULES GRID */
+    .modules {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 20px;
+        margin-bottom: 32px;
+    }
+    
+    .module-card {
+        background: white;
+        border-radius: 12px;
+        padding: 20px;
+        box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        border: 1px solid #e5e7eb;
+        transition: all 0.2s;
+        cursor: pointer;
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .module-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 16px rgba(0,0,0,0.08);
+        border-color: #dc2626;
+    }
+    
+    .module-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        margin-bottom: 12px;
+    }
+    
+    .module-icon {
+        width: 48px;
+        height: 48px;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 24px;
+        background: #fef2f2;
+    }
+    
+    .module-status {
+        padding: 4px 10px;
+        border-radius: 12px;
+        font-size: 11px;
+        font-weight: 600;
+        text-transform: uppercase;
+    }
+    
+    .status-done {
+        background: #d1fae5;
+        color: #065f46;
+    }
+    
+    .status-progress {
+        background: #dbeafe;
+        color: #1e40af;
+    }
+    
+    .status-pending {
+        background: #fef3c7;
+        color: #92400e;
+    }
+    
+    .status-new {
+        background: #f3f4f6;
+        color: #6b7280;
+    }
+    
+    .module-title {
+        font-size: 16px;
+        font-weight: 700;
+        margin-bottom: 6px;
+        color: #111827;
+    }
+    
+    .module-desc {
+        font-size: 13px;
+        color: #6b7280;
+        margin-bottom: 16px;
+    }
+    
+    .module-meta {
+        display: flex;
+        gap: 12px;
+        font-size: 12px;
+        color: #9ca3af;
+        margin-bottom: 12px;
+        flex-wrap: wrap;
+    }
+    
+    .module-meta span {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+    }
+    
+    .module-progress {
+        background: #f3f4f6;
+        height: 6px;
+        border-radius: 3px;
+        overflow: hidden;
+    }
+    
+    .module-progress-fill {
+        height: 100%;
+        background: #dc2626;
+        border-radius: 3px;
+    }
+    
+    /* ========== TEACHER VIEW ========== */
+    
+    /* STATS CARDS */
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 16px;
+        margin-bottom: 32px;
+    }
+    
+    .stat-card {
+        background: white;
+        border-radius: 12px;
+        padding: 20px;
+        border: 1px solid #e5e7eb;
+        box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    }
+    
+    .stat-label {
+        font-size: 13px;
+        color: #6b7280;
+        margin-bottom: 8px;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+    
+    .stat-value {
+        font-size: 32px;
+        font-weight: 700;
+        color: #111827;
+        line-height: 1;
+    }
+    
+    .stat-value.red { color: #dc2626; }
+    .stat-value.green { color: #10b981; }
+    .stat-value.amber { color: #d97706; }
+    .stat-value.blue { color: #2563eb; }
+    
+    .stat-change {
+        font-size: 12px;
+        color: #10b981;
+        margin-top: 6px;
+    }
+    
+    /* TEACHER PANEL */
+    .teacher-panel {
+        background: white;
+        border-radius: 12px;
+        padding: 24px;
+        box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        border: 1px solid #e5e7eb;
+        margin-bottom: 24px;
+    }
+    
+    .teacher-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+        padding-bottom: 16px;
+        border-bottom: 1px solid #e5e7eb;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+    
+    .teacher-info {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+    
+    .teacher-avatar {
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #dc2626, #991b1b);
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        font-size: 18px;
+        flex-shrink: 0;
+    }
+    
+    .teacher-name {
+        font-weight: 700;
+        color: #111827;
+    }
+    
+    .teacher-role {
+        font-size: 13px;
+        color: #6b7280;
+    }
+    
+    /* FILTERS */
+    .filters {
+        display: flex;
+        gap: 8px;
+        margin-bottom: 20px;
+        flex-wrap: wrap;
+    }
+    
+    .filter-btn {
+        padding: 6px 14px;
+        border: 1px solid #e5e7eb;
+        background: white;
+        border-radius: 20px;
+        font-size: 13px;
+        color: #4b5563;
+        cursor: pointer;
+        transition: all 0.2s;
+    }
+    
+    .filter-btn:hover {
+        border-color: #dc2626;
+        color: #dc2626;
+    }
+    
+    .filter-btn.active {
+        background: #dc2626;
+        color: white;
+        border-color: #dc2626;
+    }
+    
+    /* TABLE */
+    .table-wrapper {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+    
+    .students-table {
+        width: 100%;
+        border-collapse: collapse;
+        min-width: 900px;
+    }
+    
+    .students-table th {
+        text-align: left;
+        padding: 12px 16px;
+        background: #f9fafb;
+        font-size: 11px;
+        font-weight: 600;
+        color: #6b7280;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        border-bottom: 1px solid #e5e7eb;
+        white-space: nowrap;
+    }
+    
+    .students-table td {
+        padding: 14px 16px;
+        border-bottom: 1px solid #f3f4f6;
+        font-size: 14px;
+        vertical-align: middle;
+    }
+    
+    .students-table tr:hover {
+        background: #f9fafb;
+    }
+    
+    .student-cell {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+    
+    .student-avatar {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        background: #dc2626;
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 600;
+        font-size: 13px;
+        flex-shrink: 0;
+    }
+    
+    .student-name {
+        font-weight: 600;
+        color: #111827;
+    }
+    
+    .student-group {
+        font-size: 12px;
+        color: #6b7280;
+    }
+    
+    /* MODULES GRID IN TABLE */
+    .modules-grid {
+        display: grid;
+        grid-template-columns: repeat(7, 24px);
+        gap: 4px;
+    }
+    
+    .module-dot {
+        width: 24px;
+        height: 24px;
+        border-radius: 6px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 11px;
+        cursor: pointer;
+        transition: transform 0.2s;
+    }
+    
+    .module-dot:hover {
+        transform: scale(1.2);
+    }
+    
+    .module-dot.done {
+        background: #d1fae5;
+        color: #065f46;
+    }
+    
+    .module-dot.progress {
+        background: #dbeafe;
+        color: #1e40af;
+    }
+    
+    .module-dot.pending {
+        background: #fef3c7;
+        color: #92400e;
+    }
+    
+    .module-dot.new {
+        background: #f3f4f6;
+        color: #9ca3af;
+    }
+    
+    .modules-legend {
+        display: flex;
+        gap: 12px;
+        margin-top: 16px;
+        padding-top: 16px;
+        border-top: 1px solid #f3f4f6;
+        flex-wrap: wrap;
+        font-size: 12px;
+        color: #6b7280;
+    }
+    
+    .legend-item {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+    
+    .legend-dot {
+        width: 14px;
+        height: 14px;
+        border-radius: 4px;
+    }
+    
+    .mini-progress {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+    
+    .mini-bar {
+        flex: 1;
+        height: 6px;
+        background: #f3f4f6;
+        border-radius: 3px;
+        overflow: hidden;
+        min-width: 80px;
+    }
+    
+    .mini-fill {
+        height: 100%;
+        background: #dc2626;
+    }
+    
+    .mini-text {
+        font-size: 12px;
+        color: #6b7280;
+        font-weight: 600;
+        min-width: 35px;
+    }
+    
+    .action-btn {
+        padding: 6px 14px;
+        border: none;
+        border-radius: 6px;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.2s;
+        white-space: nowrap;
+    }
+    
+    .btn-primary {
+        background: #dc2626;
+        color: white;
+    }
+    
+    .btn-primary:hover {
+        background: #991b1b;
+    }
+    
+    .btn-success {
+        background: #10b981;
+        color: white;
+    }
+    
+    .btn-success:hover {
+        background: #059669;
+    }
+    
+    .btn-outline {
+        background: white;
+        color: #dc2626;
+        border: 1px solid #dc2626;
+    }
+    
+    .btn-outline:hover {
+        background: #fef2f2;
+    }
+    
+    .btn-ghost {
+        background: transparent;
+        color: #4b5563;
+        border: 1px solid #e5e7eb;
+    }
+    
+    .btn-ghost:hover {
+        background: #f9fafb;
+    }
+    
+    /* STUDENT DETAIL CARD */
+    .student-detail {
+        background: white;
+        border-radius: 12px;
+        padding: 24px;
+        box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        border: 1px solid #e5e7eb;
+        margin-bottom: 24px;
+    }
+    
+    .detail-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        margin-bottom: 20px;
+        padding-bottom: 16px;
+        border-bottom: 1px solid #e5e7eb;
+        flex-wrap: wrap;
+        gap: 16px;
+    }
+    
+    .detail-info {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+    }
+    
+    .detail-avatar {
+        width: 64px;
+        height: 64px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #dc2626, #991b1b);
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        font-size: 24px;
+        flex-shrink: 0;
+    }
+    
+    .detail-name {
+        font-size: 20px;
+        font-weight: 700;
+        color: #111827;
+    }
+    
+    .detail-meta {
+        font-size: 13px;
+        color: #6b7280;
+        margin-top: 4px;
+    }
+    
+    .detail-modules {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+        gap: 12px;
+    }
+    
+    .detail-module {
+        background: #f9fafb;
+        border-radius: 8px;
+        padding: 12px;
+        border: 1px solid #e5e7eb;
+    }
+    
+    .detail-module-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 8px;
+    }
+    
+    .detail-module-title {
+        font-weight: 600;
+        font-size: 14px;
+        color: #111827;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+    
+    .detail-module-status {
+        font-size: 11px;
+        font-weight: 600;
+        padding: 2px 8px;
+        border-radius: 10px;
+    }
+    
+    .detail-module-tasks {
+        font-size: 12px;
+        color: #6b7280;
+        margin-bottom: 8px;
+    }
+    
+    .detail-module-bar {
+        background: #e5e7eb;
+        height: 4px;
+        border-radius: 2px;
+        overflow: hidden;
+        margin-bottom: 8px;
+    }
+    
+    .detail-module-fill {
+        height: 100%;
+        background: #dc2626;
+        border-radius: 2px;
+    }
+    
+    .detail-module-actions {
+        display: flex;
+        gap: 6px;
+    }
+    
+    .detail-module-actions .action-btn {
+        padding: 4px 10px;
+        font-size: 11px;
+        flex: 1;
+    }
+    
+    /* MODAL */
+    .modal-overlay {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(0,0,0,0.5);
+        z-index: 200;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+    }
+    
+    .modal-overlay.active {
+        display: flex;
+    }
+    
+    .modal {
+        background: white;
+        border-radius: 16px;
+        max-width: 720px;
+        width: 100%;
+        max-height: 90vh;
+        overflow-y: auto;
+    }
+    
+    .modal-header {
+        padding: 24px;
+        border-bottom: 1px solid #e5e7eb;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+    }
+    
+    .modal-title {
+        font-size: 20px;
+        font-weight: 700;
+    }
+    
+    .modal-subtitle {
+        font-size: 13px;
+        color: #6b7280;
+        margin-top: 4px;
+    }
+    
+    .close-btn {
+        background: #f3f4f6;
+        border: none;
+        width: 32px;
+        height: 32px;
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 18px;
+        flex-shrink: 0;
+    }
+    
+    .modal-body {
+        padding: 24px;
+    }
+    
+    .video-placeholder {
+        background: #111827;
+        border-radius: 12px;
+        aspect-ratio: 16/9;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 48px;
+        margin-bottom: 20px;
+        position: relative;
+        cursor: pointer;
+    }
+    
+    .video-placeholder::after {
+        content: '▶ Обучающее видео';
+        position: absolute;
+        bottom: 16px;
+        left: 16px;
+        font-size: 14px;
+        opacity: 0.8;
+    }
+    
+    .task-list {
+        list-style: none;
+    }
+    
+    .task-item {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 12px;
+        border-radius: 8px;
+        margin-bottom: 8px;
+        background: #f9fafb;
+    }
+    
+    .task-check {
+        width: 24px;
+        height: 24px;
+        border-radius: 6px;
+        border: 2px solid #d1d5db;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        flex-shrink: 0;
+        font-size: 14px;
+        color: white;
+    }
+    
+    .task-check.done {
+        background: #10b981;
+        border-color: #10b981;
+    }
+    
+    .task-text {
+        flex: 1;
+        font-size: 14px;
+    }
+    
+    .modal-footer {
+        padding: 20px 24px;
+        border-top: 1px solid #e5e7eb;
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+    }
+    
+    /* VIEW TOGGLE */
+    .view-student, .view-teacher {
+        display: block;
+    }
+    
+    body.teacher-mode .view-student { display: none; }
+    body.teacher-mode .view-teacher { display: block; }
+    body:not(.teacher-mode) .view-teacher { display: none; }
+    
+    /* STUDENT SIDEBAR ITEMS */
+    .sidebar-student-only {
+        display: list-item;
+    }
+    
+    body.teacher-mode .sidebar-student-only {
+        display: none;
+    }
+    
+    .sidebar-teacher-only {
+        display: none;
+    }
+    
+    body.teacher-mode .sidebar-teacher-only {
+        display: list-item;
+    }
+    
+    /* ========== МОБИЛЬНАЯ АДАПТАЦИЯ ========== */
+    @media (max-width: 900px) {
+        .header {
+            padding: 12px 16px;
+        }
+        
+        .logo {
+            font-size: 15px;
+            gap: 8px;
+        }
+        
+        .logo-icon {
+            width: 36px;
+            height: 36px;
+            font-size: 20px;
+        }
+        
+        .logo-subtitle {
+            display: none;
+        }
+        
+        .user-info {
+            padding: 4px 10px;
+            font-size: 12px;
+        }
+        
+        .user-avatar {
+            width: 28px;
+            height: 28px;
+            font-size: 11px;
+        }
+        
+        .role-btn {
+            padding: 6px 10px;
+            font-size: 12px;
+        }
+        
+        .layout {
+            grid-template-columns: 1fr;
+        }
+        
+        .sidebar {
+            position: fixed;
+            top: 64px;
+            left: -280px;
+            width: 260px;
+            height: calc(100vh - 64px);
+            z-index: 99;
+            transition: left 0.3s;
+            box-shadow: 2px 0 8px rgba(0,0,0,0.1);
+        }
+        
+        .sidebar.open {
+            left: 0;
+        }
+        
+        .burger {
+            display: block;
+        }
+        
+        .main {
+            padding: 16px;
+        }
+        
+        .page-title {
+            font-size: 22px;
+        }
+        
+        .page-subtitle {
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+        
+        .hero {
+            grid-template-columns: 1fr;
+            text-align: center;
+            padding: 20px;
+            gap: 20px;
+        }
+        
+        .hero-content h2 {
+            font-size: 18px;
+        }
+        
+        .hero-content p {
+            font-size: 14px;
+        }
+        
+        .badge {
+            width: 110px;
+            height: 110px;
+            font-size: 48px;
+        }
+        
+        .modules {
+            grid-template-columns: 1fr;
+            gap: 12px;
+        }
+        
+        .module-card {
+            padding: 16px;
+        }
+        
+        .module-icon {
+            width: 40px;
+            height: 40px;
+            font-size: 20px;
+        }
+        
+        .module-title {
+            font-size: 15px;
+        }
+        
+        .module-desc {
+            font-size: 12px;
+        }
+        
+        .modal {
+            border-radius: 12px;
+            max-height: 95vh;
+        }
+        
+        .modal-overlay {
+            padding: 10px;
+        }
+        
+        .modal-header {
+            padding: 16px;
+        }
+        
+        .modal-title {
+            font-size: 17px;
+        }
+        
+        .modal-body {
+            padding: 16px;
+        }
+        
+        .modal-footer {
+            padding: 16px;
+            flex-direction: column;
+        }
+        
+        .modal-footer .action-btn {
+            width: 100%;
+            padding: 10px;
+        }
+        
+        .task-text {
+            font-size: 13px;
+        }
+        
+        .video-placeholder {
+            font-size: 36px;
+        }
+        
+        .video-placeholder::after {
+            font-size: 12px;
+            bottom: 10px;
+            left: 10px;
+        }
+        
+        /* Teacher mobile */
+        .stats-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+        
+        .stat-value {
+            font-size: 24px;
+        }
+        
+        .teacher-panel {
+            padding: 16px;
+        }
+        
+        .teacher-header {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+        
+        .teacher-name {
+            font-size: 15px;
+        }
+        
+        .teacher-role {
+            font-size: 12px;
+        }
+        
+        .detail-header {
+            flex-direction: column;
+        }
+        
+        .detail-modules {
+            grid-template-columns: 1fr;
+        }
+        
+        .modules-grid {
+            grid-template-columns: repeat(7, 20px);
+        }
+        
+        .module-dot {
+            width: 20px;
+            height: 20px;
+            font-size: 10px;
+        }
+    }
+    
+    @media (max-width: 480px) {
+        .page-title {
+            font-size: 19px;
+        }
+        
+        .hero {
+            padding: 16px;
+        }
+        
+        .hero-content h2 {
+            font-size: 16px;
+        }
+        
+        .badge {
+            width: 90px;
+            height: 90px;
+            font-size: 40px;
+            border-width: 4px;
+        }
+        
+        .badge-label {
+            font-size: 12px;
+        }
+        
+        .badge-status {
+            font-size: 11px;
+            padding: 3px 10px;
+        }
+        
+        .module-meta {
+            font-size: 11px;
+            gap: 8px;
+        }
+        
+        .stats-grid {
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+        
+        .stat-card {
+            padding: 14px;
+        }
+        
+        .stat-value {
+            font-size: 22px;
+        }
+        
+        .stat-label {
+            font-size: 11px;
+        }
+        
+        .filters {
+            gap: 6px;
+        }
+        
+        .filter-btn {
+            padding: 5px 10px;
+            font-size: 12px;
+        }
+    }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+    <button class="burger" onclick="toggleSidebar()">☰</button>
+    <div class="logo">
+        <div class="logo-icon">🏥</div>
+        <div>
+            <div>ГТО «Первая помощь»</div>
+            <div class="logo-subtitle">Альметьевский политехнический техникум</div>
+        </div>
+    </div>
+    <div class="header-right">
+        <div class="role-switch">
+            <button class="role-btn active" onclick="switchRole('student', event)">👨‍🎓 Студент</button>
+            <button class="role-btn" onclick="switchRole('teacher', event)">👩‍🏫 Преподаватель</button>
+        </div>
+        <div class="user-info" id="user-info">
+            <div class="user-avatar">ГБ</div>
+            <span>Булат Г.</span>
+        </div>
+    </div>
+</header>
+
+<div class="layout">
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+        <ul class="sidebar-menu">
+            <!-- Студенческие пункты -->
+            <li class="sidebar-student-only"><a href="#" class="active"><span class="icon">🏠</span> Главная</a></li>
+            <li class="sidebar-student-only"><a href="#"><span class="icon">📚</span> Модули обучения</a></li>
+            <li class="sidebar-student-only"><a href="#"><span class="icon">🏅</span> Мои достижения</a></li>
+            <li class="sidebar-student-only"><a href="#"><span class="icon">📊</span> Прогресс</a></li>
+            <li class="sidebar-student-only"><a href="#"><span class="icon">📖</span> Методичка</a></li>
+            <li class="sidebar-student-only"><a href="#"><span class="icon">💬</span> Чат с волонтёром</a></li>
+            
+            <!-- Преподавательские пункты -->
+            <li class="sidebar-teacher-only"><a href="#" class="active"><span class="icon">📊</span> Обзор</a></li>
+            <li class="sidebar-teacher-only"><a href="#"><span class="icon">👥</span> Студенты</a></li>
+            <li class="sidebar-teacher-only"><a href="#"><span class="icon">✅</span> На проверке</a></li>
+            <li class="sidebar-teacher-only"><a href="#"><span class="icon">🏅</span> Выдача значков</a></li>
+            <li class="sidebar-teacher-only"><a href="#"><span class="icon">📝</span> Задания</a></li>
+            <li class="sidebar-teacher-only"><a href="#"><span class="icon">📈</span> Отчёты</a></li>
+            
+            <li><a href="#"><span class="icon">⚙️</span> Настройки</a></li>
+        </ul>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main">
+        
+        <!-- ===================== STUDENT VIEW ===================== -->
+        <div class="view-student">
+            <h1 class="page-title">Добро пожаловать, Булат! 👋</h1>
+            <p class="page-subtitle">Группа Г-231 · Осень 2026 · Твой путь к значку «Спасатель-стажёр»</p>
+
+            <!-- HERO -->
+            <div class="hero">
+                <div class="hero-content">
+                    <h2>🎯 Твой прогресс по ГТО</h2>
+                    <p>Пройди все модули, сдай практические задания студенту-волонтеру и получи заслуженный значок!</p>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 57%"></div>
+                    </div>
+                    <div class="progress-text">Пройдено <strong>4 из 7</strong> модулей · Осталось до значка: <strong>3 модуля</strong></div>
+                </div>
+                <div class="badge-container">
+                    <div class="badge locked">🎖️</div>
+                    <div class="badge-label">Спасатель-стажёр</div>
+                    <div class="badge-status pending">⏳ В процессе</div>
+                </div>
+            </div>
+
+            <!-- MODULES -->
+            <h3 class="section-title">📚 Модули обучения</h3>
+            <div class="modules">
+                <div class="module-card" onclick="openModal('modal-1')">
+                    <div class="module-header">
+                        <div class="module-icon">🩸</div>
+                        <span class="module-status status-done">✓ Сдан</span>
+                    </div>
+                    <div class="module-title">Кровотечения</div>
+                    <div class="module-desc">Виды кровотечений, способы остановки, наложение жгута и давящей повязки</div>
+                    <div class="module-meta">
+                        <span>🎬 3 видео</span>
+                        <span>📝 5 заданий</span>
+                        <span>⏱️ 45 мин</span>
+                    </div>
+                    <div class="module-progress"><div class="module-progress-fill" style="width: 100%"></div></div>
+                </div>
+
+                <div class="module-card" onclick="openModal('modal-2')">
+                    <div class="module-header">
+                        <div class="module-icon">🦴</div>
+                        <span class="module-status status-done">✓ Сдан</span>
+                    </div>
+                    <div class="module-title">Переломы</div>
+                    <div class="module-desc">Иммобилизация, транспортные шины, правила фиксации конечностей</div>
+                    <div class="module-meta">
+                        <span>🎬 4 видео</span>
+                        <span>📝 6 заданий</span>
+                        <span>⏱️ 60 мин</span>
+                    </div>
+                    <div class="module-progress"><div class="module-progress-fill" style="width: 100%"></div></div>
+                </div>
+
+                <div class="module-card" onclick="openModal('modal-3')">
+                    <div class="module-header">
+                        <div class="module-icon">❤️</div>
+                        <span class="module-status status-done">✓ Сдан</span>
+                    </div>
+                    <div class="module-title">Сердечно-лёгочная реанимация</div>
+                    <div class="module-desc">Алгоритм СЛР, непрямой массаж сердца, искусственное дыхание</div>
+                    <div class="module-meta">
+                        <span>🎬 5 видео</span>
+                        <span>📝 7 заданий</span>
+                        <span>⏱️ 75 мин</span>
+                    </div>
+                    <div class="module-progress"><div class="module-progress-fill" style="width: 100%"></div></div>
+                </div>
+
+                <div class="module-card" onclick="openModal('modal-4')">
+                    <div class="module-header">
+                        <div class="module-icon">🔥</div>
+                        <span class="module-status status-done">✓ Сдан</span>
+                    </div>
+                    <div class="module-title">Ожоги и обморожения</div>
+                    <div class="module-desc">Степени поражений, первая помощь, запрещённые действия</div>
+                    <div class="module-meta">
+                        <span>🎬 3 видео</span>
+                        <span>📝 4 задания</span>
+                        <span>⏱️ 40 мин</span>
+                    </div>
+                    <div class="module-progress"><div class="module-progress-fill" style="width: 100%"></div></div>
+                </div>
+
+                <div class="module-card" onclick="openModal('modal-5')">
+                    <div class="module-header">
+                        <div class="module-icon">☠️</div>
+                        <span class="module-status status-progress">В процессе</span>
+                    </div>
+                    <div class="module-title">Отравления</div>
+                    <div class="module-desc">Пищевые, химические, газовые отравления. Алгоритм действий</div>
+                    <div class="module-meta">
+                        <span>🎬 3 видео</span>
+                        <span>📝 5 заданий</span>
+                        <span>⏱️ 50 мин</span>
+                    </div>
+                    <div class="module-progress"><div class="module-progress-fill" style="width: 60%"></div></div>
+                </div>
+
+                <div class="module-card" onclick="openModal('modal-6')">
+                    <div class="module-header">
+                        <div class="module-icon">🚑</div>
+                        <span class="module-status status-pending">На проверке</span>
+                    </div>
+                    <div class="module-title">Эвакуация пострадавших</div>
+                    <div class="module-desc">Способы переноски, погрузка в транспорт, работа в команде</div>
+                    <div class="module-meta">
+                        <span>🎬 4 видео</span>
+                        <span>📝 5 заданий</span>
+                        <span>⏱️ 55 мин</span>
+                    </div>
+                    <div class="module-progress"><div class="module-progress-fill" style="width: 100%"></div></div>
+                </div>
+
+                <div class="module-card" onclick="openModal('modal-7')">
+                    <div class="module-header">
+                        <div class="module-icon">⚡</div>
+                        <span class="module-status status-new">Не начато</span>
+                    </div>
+                    <div class="module-title">Экстренные состояния</div>
+                    <div class="module-desc">Обморок, эпилепсия, инсульт, инфаркт — распознавание и помощь</div>
+                    <div class="module-meta">
+                        <span>🎬 4 видео</span>
+                        <span>📝 6 заданий</span>
+                        <span>⏱️ 65 мин</span>
+                    </div>
+                    <div class="module-progress"><div class="module-progress-fill" style="width: 0%"></div></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===================== TEACHER VIEW ===================== -->
+        <div class="view-teacher">
+            <h1 class="page-title">Панель преподавателя 👩‍🏫</h1>
+            <p class="page-subtitle">Управление обучением студентов и выдача значков «Спасатель-стажёр»</p>
+
+            <!-- STATS -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-label">👥 Всего студентов</div>
+                    <div class="stat-value blue">24</div>
+                    <div class="stat-change">+3 за неделю</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">✅ Сдали все модули</div>
+                    <div class="stat-value green">8</div>
+                    <div class="stat-change">+2 за неделю</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">⏳ На проверке</div>
+                    <div class="stat-value amber">6</div>
+                    <div class="stat-change">требуют внимания</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">🏅 Выдано значков</div>
+                    <div class="stat-value red">5</div>
+                    <div class="stat-change">+1 сегодня</div>
+                </div>
+            </div>
+
+            <!-- STUDENTS TABLE -->
+            <div class="teacher-panel">
+                <div class="teacher-header">
+                    <div class="teacher-info">
+                        <div class="teacher-avatar">ЗМ</div>
+                        <div>
+                            <div class="teacher-name">Сафина Зульфия Миргарифановна</div>
+                            <div class="teacher-role">Руководитель СНО «Инноватика» · Куратор ГТО</div>
+                        </div>
+                    </div>
+                    <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                        <button class="action-btn btn-ghost">📥 Экспорт</button>
+                        <button class="action-btn btn-primary">+ Добавить студента</button>
+                    </div>
+                </div>
+
+                <!-- FILTERS -->
+                <div class="filters">
+                    <button class="filter-btn active">Все (24)</button>
+                    <button class="filter-btn">🏅 Получили значок (5)</button>
+                    <button class="filter-btn">⏳ На проверке (6)</button>
+                    <button class="filter-btn">📚 В процессе (10)</button>
+                    <button class="filter-btn">⚪ Не начато (3)</button>
+                </div>
+
+                <!-- TABLE -->
+                <div class="table-wrapper">
+                    <table class="students-table">
+                        <thead>
+                            <tr>
+                                <th>Студент</th>
+                                <th>Модули (1-7)</th>
+                                <th>Прогресс</th>
+                                <th>Статус значка</th>
+                                <th>Действие</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <div class="student-cell">
+                                        <div class="student-avatar">ГБ</div>
+                                        <div>
+                                            <div class="student-name">Ганиев Булат</div>
+                                            <div class="student-group">Г-231 · Геофизик</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="modules-grid">
+                                        <div class="module-dot done" title="Кровотечения — Сдан">✓</div>
+                                        <div class="module-dot done" title="Переломы — Сдан">✓</div>
+                                        <div class="module-dot done" title="СЛР — Сдан">✓</div>
+                                        <div class="module-dot done" title="Ожоги — Сдан">✓</div>
+                                        <div class="module-dot progress" title="Отравления — В процессе">3</div>
+                                        <div class="module-dot pending" title="Эвакуация — На проверке">?</div>
+                                        <div class="module-dot new" title="Экстренные — Не начато">·</div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="mini-progress">
+                                        <div class="mini-bar"><div class="mini-fill" style="width: 57%"></div></div>
+                                        <div class="mini-text">57%</div>
+                                    </div>
+                                </td>
+                                <td><span class="module-status status-progress">В процессе</span></td>
+                                <td><button class="action-btn btn-primary" onclick="openStudentDetail('student-1')">Подробнее</button></td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="student-cell">
+                                        <div class="student-avatar" style="background: #2563eb;">ГН</div>
+                                        <div>
+                                            <div class="student-name">Гильфанов Нурислам</div>
+                                            <div class="student-group">Г-231 · Геофизик</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="modules-grid">
+                                        <div class="module-dot done">✓</div>
+                                        <div class="module-dot done">✓</div>
+                                        <div class="module-dot done">✓</div>
+                                        <div class="module-dot done">✓</div>
+                                        <div class="module-dot done">✓</div>
+                                        <div class="module-dot done">✓</div>
+                                        <div class="module-dot done">✓</div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="mini-progress">
+                                        <div class="mini-bar"><div class="mini-fill" style="width: 100%"></div></div>
+                                        <div class="mini-text">100%</div>
+                                    </div>
+                                </td>
+                                <td><span class="module-status status-pending">Ожидает значка</span></td>
+                                <td><button class="action-btn btn-success">🏅 Выдать значок</button></td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="student-cell">
+                                        <div class="student-avatar" style="background: #7c3aed;">ПМ</div>
+                                        <div>
+                                            <div class="student-name">Петрова Мария</div>
+                                            <div class="student-group">Г-231 · Геофизик</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="modules-grid">
+                                        <div class="module-dot done">✓</div>
+                                        <div class="module-dot done">✓</div>
+                                        <div class="module-dot done">✓</div>
+                                        <div class="module-dot done">✓</div>
+                                        <div class="module-dot done">✓</div>
+                                        <div class="module-dot done">✓</div>
+                                        <div class="module-dot done">✓</div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="mini-progress">
+                                        <div class="mini-bar"><div class="mini-fill" style="width: 100%"></div></div>
+                                        <div class="mini-text">100%</div>
+                                    </div>
+                                </td>
+                                <td><span class="module-status status-done">🏅 Получен</span></td>
+                                <td><button class="action-btn btn-ghost">👁 Просмотр</button></td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="student-cell">
+                                        <div class="student-avatar" style="background: #059669;">ИА</div>
+                                        <div>
+                                            <div class="student-name">Иванов Артём</div>
+                                            <div class="student-group">Г-232 · Геофизик</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="modules-grid">
+                                        <div class="module-dot done">✓</div>
+                                        <div class="module-dot done">✓</div>
+                                        <div class="module-dot done">✓</div>
+                                        <div class="module-dot done">✓</div>
+                                        <div class="module-dot done">✓</div>
+                                        <div class="module-dot done">✓</div>
+                                        <div class="module-dot pending" title="На проверке">?</div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="mini-progress">
+                                        <div class="mini-bar"><div class="mini-fill" style="width: 85%"></div></div>
+                                        <div class="mini-text">85%</div>
+                                    </div>
+                                </td>
+                                <td><span class="module-status status-progress">В процессе</span></td>
+                                <td><button class="action-btn btn-primary" onclick="openStudentDetail('student-2')">Проверить</button></td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="student-cell">
+                                        <div class="student-avatar" style="background: #ea580c;">СА</div>
+                                        <div>
+                                            <div class="student-name">Сидоров Алексей</div>
+                                            <div class="student-group">Г-232 · Геофизик</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="modules-grid">
+                                        <div class="module-dot done">✓</div>
+                                        <div class="module-dot done">✓</div>
+                                        <div class="module-dot new">·</div>
+                                        <div class="module-dot new">·</div>
+                                        <div class="module-dot new">·</div>
+                                        <div class="module-dot new">·</div>
+                                        <div class="module-dot new">·</div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="mini-progress">
+                                        <div class="mini-bar"><div class="mini-fill" style="width: 28%"></div></div>
+                                        <div class="mini-text">28%</div>
+                                    </div>
+                                </td>
+                                <td><span class="module-status status-new">Не начат</span></td>
+                                <td><button class="action-btn btn-ghost">👁 Просмотр</button></td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="student-cell">
+                                        <div class="student-avatar" style="background: #0891b2;">КЕ</div>
+                                        <div>
+                                            <div class="student-name">Кузнецова Елена</div>
+                                            <div class="student-group">Г-231 · Геофизик</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="modules-grid">
+                                        <div class="module-dot done">✓</div>
+                                        <div class="module-dot done">✓</div>
+                                        <div class="module-dot done">✓</div>
+                                        <div class="module-dot progress">2</div>
+                                        <div class="module-dot new">·</div>
+                                        <div class="module-dot new">·</div>
+                                        <div class="module-dot new">·</div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="mini-progress">
+                                        <div class="mini-bar"><div class="mini-fill" style="width: 42%"></div></div>
+                                        <div class="mini-text">42%</div>
+                                    </div>
+                                </td>
+                                <td><span class="module-status status-progress">В процессе</span></td>
+                                <td><button class="action-btn btn-ghost">👁 Просмотр</button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- LEGEND -->
+                <div class="modules-legend">
+                    <div class="legend-item">
+                        <div class="legend-dot" style="background: #d1fae5;"></div>
+                        <span>Сдан</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-dot" style="background: #dbeafe;"></div>
+                        <span>В процессе</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-dot" style="background: #fef3c7;"></div>
+                        <span>На проверке</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-dot" style="background: #f3f4f6;"></div>
+                        <span>Не начато</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- STUDENT DETAIL CARD -->
+            <div class="student-detail" id="student-detail-1">
+                <div class="detail-header">
+                    <div class="detail-info">
+                        <div class="detail-avatar">ГБ</div>
+                        <div>
+                            <div class="detail-name">Ганиев Булат</div>
+                            <div class="detail-meta">Группа Г-231 · Геофизик · 1 курс · Осень 2026</div>
+                            <div class="detail-meta">📧 bulat.ganiev@apt.ru · 📱 +7 (9XX) XXX-XX-XX</div>
+                        </div>
+                    </div>
+                    <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                        <button class="action-btn btn-outline">💬 Написать</button>
+                        <button class="action-btn btn-ghost">📥 Выгрузить отчёт</button>
+                    </div>
+                </div>
+
+                <h4 style="margin-bottom: 16px; font-size: 16px; color: #111827;">📚 Прогресс по модулям</h4>
+                <div class="detail-modules">
+                    <div class="detail-module">
+                        <div class="detail-module-header">
+                            <div class="detail-module-title">🩸 Кровотечения</div>
+                            <span class="detail-module-status status-done">Сдан</span>
+                        </div>
+                        <div class="detail-module-tasks">5/5 заданий · Сдан 15.10.2026</div>
+                        <div class="detail-module-bar"><div class="detail-module-fill" style="width: 100%"></div></div>
+                        <div class="detail-module-actions">
+                            <button class="action-btn btn-ghost">Посмотреть</button>
+                        </div>
+                    </div>
+                    <div class="detail-module">
+                        <div class="detail-module-header">
+                            <div class="detail-module-title">🦴 Переломы</div>
+                            <span class="detail-module-status status-done">Сдан</span>
+                        </div>
+                        <div class="detail-module-tasks">6/6 заданий · Сдан 22.10.2026</div>
+                        <div class="detail-module-bar"><div class="detail-module-fill" style="width: 100%"></div></div>
+                        <div class="detail-module-actions">
+                            <button class="action-btn btn-ghost">Посмотреть</button>
+                        </div>
+                    </div>
+                    <div class="detail-module">
+                        <div class="detail-module-header">
+                            <div class="detail-module-title">❤️ СЛР</div>
+                            <span class="detail-module-status status-done">Сдан</span>
+                        </div>
+                        <div class="detail-module-tasks">7/7 заданий · Сдан 29.10.2026</div>
+                        <div class="detail-module-bar"><div class="detail-module-fill" style="width: 100%"></div></div>
+                        <div class="detail-module-actions">
+                            <button class="action-btn btn-ghost">Посмотреть</button>
+                        </div>
+                    </div>
+                    <div class="detail-module">
+                        <div class="detail-module-header">
+                            <div class="detail-module-title">🔥 Ожоги</div>
+                            <span class="detail-module-status status-done">Сдан</span>
+                        </div>
+                        <div class="detail-module-tasks">4/4 заданий · Сдан 05.11.2026</div>
+                        <div class="detail-module-bar"><div class="detail-module-fill" style="width: 100%"></div></div>
+                        <div class="detail-module-actions">
+                            <button class="action-btn btn-ghost">Посмотреть</button>
+                        </div>
+                    </div>
+                    <div class="detail-module">
+                        <div class="detail-module-header">
+                            <div class="detail-module-title">☠️ Отравления</div>
+                            <span class="detail-module-status status-progress">В процессе</span>
+                        </div>
+                        <div class="detail-module-tasks">3/5 заданий · Последнее: 12.11.2026</div>
+                        <div class="detail-module-bar"><div class="detail-module-fill" style="width: 60%"></div></div>
+                        <div class="detail-module-actions">
+                            <button class="action-btn btn-ghost">Напомнить</button>
+                        </div>
+                    </div>
+                    <div class="detail-module">
+                        <div class="detail-module-header">
+                            <div class="detail-module-title">🚑 Эвакуация</div>
+                            <span class="detail-module-status status-pending">На проверке</span>
+                        </div>
+                        <div class="detail-module-tasks">5/5 заданий · Ожидает проверки волонтёра</div>
+                        <div class="detail-module-bar"><div class="detail-module-fill" style="width: 100%"></div></div>
+                        <div class="detail-module-actions">
+                            <button class="action-btn btn-success">✓ Принять</button>
+                            <button class="action-btn btn-outline">↩ Вернуть</button>
+                        </div>
+                    </div>
+                    <div class="detail-module">
+                        <div class="detail-module-header">
+                            <div class="detail-module-title">⚡ Экстренные</div>
+                            <span class="detail-module-status status-new">Не начато</span>
+                        </div>
+                        <div class="detail-module-tasks">0/6 заданий</div>
+                        <div class="detail-module-bar"><div class="detail-module-fill" style="width: 0%"></div></div>
+                        <div class="detail-module-actions">
+                            <button class="action-btn btn-ghost">Напомнить</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </main>
+</div>
+
+<!-- ========== МОДАЛКИ С УНИКАЛЬНЫМИ ЗАДАНИЯМИ (STUDENT) ========== -->
+
+<!-- МОДАЛКА 1: КРОВОТЕЧЕНИЯ -->
+<div class="modal-overlay" id="modal-1">
+    <div class="modal">
+        <div class="modal-header">
+            <div>
+                <div class="modal-title">🩸 Кровотечения</div>
+                <div class="modal-subtitle">Модуль 1 из 7 · Статус: Сдан ✓</div>
+            </div>
+            <button class="close-btn" onclick="closeModal('modal-1')">✕</button>
+        </div>
+        <div class="modal-body">
+            <div class="video-placeholder">▶</div>
+            <h4 style="margin-bottom: 12px; font-size: 16px;">📝 Практические задания</h4>
+            <ul class="task-list">
+                <li class="task-item"><div class="task-check done">✓</div><div class="task-text">Определить тип кровотечения (артериальное, венозное, капиллярное) по видеокейсу</div></li>
+                <li class="task-item"><div class="task-check done">✓</div><div class="task-text">Наложить давящую повязку на рану конечности на муляже</div></li>
+                <li class="task-item"><div class="task-check done">✓</div><div class="task-text">Правильно применить жгут с фиксацией времени в записке</div></li>
+                <li class="task-item"><div class="task-check done">✓</div><div class="task-text">Тест: алгоритм действий при носовом кровотечении</div></li>
+                <li class="task-item"><div class="task-check done">✓</div><div class="task-text">Практический экзамен у студента-волонтёра</div></li>
+            </ul>
+        </div>
+        <div class="modal-footer">
+            <button class="action-btn btn-outline" onclick="closeModal('modal-1')">Закрыть</button>
+            <button class="action-btn btn-success">🏅 Получить подтверждение</button>
+        </div>
+    </div>
+</div>
+
+<!-- МОДАЛКА 2: ПЕРЕЛОМЫ -->
+<div class="modal-overlay" id="modal-2">
+    <div class="modal">
+        <div class="modal-header">
+            <div>
+                <div class="modal-title">🦴 Переломы</div>
+                <div class="modal-subtitle">Модуль 2 из 7 · Статус: Сдан ✓</div>
+            </div>
+            <button class="close-btn" onclick="closeModal('modal-2')">✕</button>
+        </div>
+        <div class="modal-body">
+            <div class="video-placeholder">▶</div>
+            <h4 style="margin-bottom: 12px; font-size: 16px;">📝 Практические задания</h4>
+            <ul class="task-list">
+                <li class="task-item"><div class="task-check done">✓</div><div class="task-text">Распознать признаки перелома (открытый/закрытый) по фото-кейсу</div></li>
+                <li class="task-item"><div class="task-check done">✓</div><div class="task-text">Иммобилизовать предплечье с помощью косыночной повязки</div></li>
+                <li class="task-item"><div class="task-check done">✓</div><div class="task-text">Наложить транспортную шину на голень с захватом двух суставов</div></li>
+                <li class="task-item"><div class="task-check done">✓</div><div class="task-text">Зафиксировать шейный отдел позвоночника подручными средствами</div></li>
+                <li class="task-item"><div class="task-check done">✓</div><div class="task-text">Тест: правила транспортировки пострадавшего с переломом</div></li>
+                <li class="task-item"><div class="task-check done">✓</div><div class="task-text">Практический экзамен у студента-волонтёра</div></li>
+            </ul>
+        </div>
+        <div class="modal-footer">
+            <button class="action-btn btn-outline" onclick="closeModal('modal-2')">Закрыть</button>
+            <button class="action-btn btn-success">🏅 Получить подтверждение</button>
+        </div>
+    </div>
+</div>
+
+<!-- МОДАЛКА 3: СЛР -->
+<div class="modal-overlay" id="modal-3">
+    <div class="modal">
+        <div class="modal-header">
+            <div>
+                <div class="modal-title">❤️ Сердечно-лёгочная реанимация</div>
+                <div class="modal-subtitle">Модуль 3 из 7 · Статус: Сдан ✓</div>
+            </div>
+            <button class="close-btn" onclick="closeModal('modal-3')">✕</button>
+        </div>
+        <div class="modal-body">
+            <div class="video-placeholder">▶</div>
+            <h4 style="margin-bottom: 12px; font-size: 16px;">📝 Практические задания</h4>
+            <ul class="task-list">
+                <li class="task-item"><div class="task-check done">✓</div><div class="task-text">Оценить сознание и дыхание пострадавшего по алгоритму</div></li>
+                <li class="task-item"><div class="task-check done">✓</div><div class="task-text">Правильно вызвать скорую помощь с передачей информации диспетчеру</div></li>
+                <li class="task-item"><div class="task-check done">✓</div><div class="task-text">Выполнить 30 компрессий на манекене с правильной глубиной и частотой</div></li>
+                <li class="task-item"><div class="task-check done">✓</div><div class="task-text">Провести 2 вдоха методом «рот ко рту» с защитной плёнкой</div></li>
+                <li class="task-item"><div class="task-check done">✓</div><div class="task-text">Применить автоматический дефибриллятор (AED) на тренажёре</div></li>
+                <li class="task-item"><div class="task-check done">✓</div><div class="task-text">Выполнить полный цикл СЛР 30:2 в течение 2 минут</div></li>
+                <li class="task-item"><div class="task-check done">✓</div><div class="task-text">Практический экзамен у студента-волонтёра</div></li>
+            </ul>
+        </div>
+        <div class="modal-footer">
+            <button class="action-btn btn-outline" onclick="closeModal('modal-3')">Закрыть</button>
+            <button class="action-btn btn-success">🏅 Получить подтверждение</button>
+        </div>
+    </div>
+</div>
+
+<!-- МОДАЛКА 4: ОЖОГИ И ОБМОРОЖЕНИЯ -->
+<div class="modal-overlay" id="modal-4">
+    <div class="modal">
+        <div class="modal-header">
+            <div>
+                <div class="modal-title">🔥 Ожоги и обморожения</div>
+                <div class="modal-subtitle">Модуль 4 из 7 · Статус: Сдан ✓</div>
+            </div>
+            <button class="close-btn" onclick="closeModal('modal-4')">✕</button>
+        </div>
+        <div class="modal-body">
+            <div class="video-placeholder">▶</div>
+            <h4 style="margin-bottom: 12px; font-size: 16px;">📝 Практические задания</h4>
+            <ul class="task-list">
+                <li class="task-item"><div class="task-check done">✓</div><div class="task-text">Определить степень термического ожога по визуальным признакам</div></li>
+                <li class="task-item"><div class="task-check done">✓</div><div class="task-text">Оказать первую помощь при химическом ожоге (кислота/щёлочь)</div></li>
+                <li class="task-item"><div class="task-check done">✓</div><div class="task-text">Выполнить алгоритм действий при обморожении конечностей</div></li>
+                <li class="task-item"><div class="task-check done">✓</div><div class="task-text">Тест: назвать запрещённые действия при ожогах (масло, лёд, прокалывание)</div></li>
+            </ul>
+        </div>
+        <div class="modal-footer">
+            <button class="action-btn btn-outline" onclick="closeModal('modal-4')">Закрыть</button>
+            <button class="action-btn btn-success">🏅 Получить подтверждение</button>
+        </div>
+    </div>
+</div>
+
+<!-- МОДАЛКА 5: ОТРАВЛЕНИЯ -->
+<div class="modal-overlay" id="modal-5">
+    <div class="modal">
+        <div class="modal-header">
+            <div>
+                <div class="modal-title">☠️ Отравления</div>
+                <div class="modal-subtitle">Модуль 5 из 7 · Статус: В процессе</div>
+            </div>
+            <button class="close-btn" onclick="closeModal('modal-5')">✕</button>
+        </div>
+        <div class="modal-body">
+            <div class="video-placeholder">▶</div>
+            <h4 style="margin-bottom: 12px; font-size: 16px;">📝 Практические задания</h4>
+            <ul class="task-list">
+                <li class="task-item"><div class="task-check done">✓</div><div class="task-text">Определить признаки пищевого отравления по симптомам</div></li>
+                <li class="task-item"><div class="task-check done">✓</div><div class="task-text">Выполнить промывание желудка на тренажёре</div></li>
+                <li class="task-item"><div class="task-check done">✓</div><div class="task-text">Дать сорбент в правильной дозировке пострадавшему</div></li>
+                <li class="task-item"><div class="task-check"> </div><div class="task-text">Оказать помощь при отравлении угарным газом (вынос на свежий воздух)</div></li>
+                <li class="task-item"><div class="task-check"> </div><div class="task-text">Практический экзамен у студента-волонтёра</div></li>
+            </ul>
+        </div>
+        <div class="modal-footer">
+            <button class="action-btn btn-outline" onclick="closeModal('modal-5')">Закрыть</button>
+            <button class="action-btn btn-primary">Продол обучение</button>
+        </div>
+    </div>
+</div>
+
+<!-- МОДАЛКА 6: ЭВАКУАЦИЯ -->
+<div class="modal-overlay" id="modal-6">
+    <div class="modal">
+        <div class="modal-header">
+            <div>
+                <div class="modal-title">🚑 Эвакуация пострадавших</div>
+                <div class="modal-subtitle">Модуль 6 из 7 · Статус: На проверке</div>
+            </div>
+            <button class="close-btn" onclick="closeModal('modal-6')">✕</button>
+        </div>
+        <div class="modal-body">
+            <div class="video-placeholder">▶</div>
+            <h4 style="margin-bottom: 12px; font-size: 16px;">📝 Практические задания</h4>
+            <ul class="task-list">
+                <li class="task-item"><div class="task-check done">✓</div><div class="task-text">Применить способ переноски «на руках» вдвоём</div></li>
+                <li class="task-item"><div class="task-check done">✓</div><div class="task-text">Изготовить мягкие носилки из подручных средств (одежда, палки)</div></li>
+                <li class="task-item"><div class="task-check done">✓</div><div class="task-text">Выполнить переноску пострадавшего по ровной местности командой из 2 человек</div></li>
+                <li class="task-item"><div class="task-check done">✓</div><div class="task-text">Правильно погрузить пострадавшего в автомобиль</div></li>
+                <li class="task-item"><div class="task-check done">✓</div><div class="task-text">Командный экзамен: эвакуация из задымлённого помещения</div></li>
+            </ul>
+        </div>
+        <div class="modal-footer">
+            <button class="action-btn btn-outline" onclick="closeModal('modal-6')">Закрыть</button>
+            <button class="action-btn btn-outline">⏳ Ожидает проверки</button>
+        </div>
+    </div>
+</div>
+
+<!-- МОДАЛКА 7: ЭКСТРЕННЫЕ СОСТОЯНИЯ -->
+<div class="modal-overlay" id="modal-7">
+    <div class="modal">
+        <div class="modal-header">
+            <div>
+                <div class="modal-title">⚡ Экстренные состояния</div>
+                <div class="modal-subtitle">Модуль 7 из 7 · Статус: Не начато</div>
+            </div>
+            <button class="close-btn" onclick="closeModal('modal-7')">✕</button>
+        </div>
+        <div class="modal-body">
+            <div class="video-placeholder">▶</div>
+            <h4 style="margin-bottom: 12px; font-size: 16px;">📝 Практические задания</h4>
+            <ul class="task-list">
+                <li class="task-item"><div class="task-check"> </div><div class="task-text">Распознать признаки обморка и оказать помощь (положение, нашатырь)</div></li>
+                <li class="task-item"><div class="task-check"> </div><div class="task-text">Обезопасить пострадавшего во время эпилептического припадка</div></li>
+                <li class="task-item"><div class="task-check"> </div><div class="task-text">Определить признаки инсульта по тесту УЗП (улыбка, заговор, поднять руки)</div></li>
+                <li class="task-item"><div class="task-check"> </div><div class="task-text">Оказать помощь при подозрении на инфаркт (положение, аспирин, вызов скорой)</div></li>
+                <li class="task-item"><div class="task-check"> </div><div class="task-text">Выполнить приём Геймлиха при попадании инородного тела в дыхательные пути</div></li>
+                <li class="task-item"><div class="task-check"> </div><div class="task-text">Практический экзамен у студента-волонтёра</div></li>
+            </ul>
+        </div>
+        <div class="modal-footer">
+            <button class="action-btn btn-outline" onclick="closeModal('modal-7')">Закрыть</button>
+            <button class="action-btn btn-primary">▶ Начать обучение</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    function switchRole(role, e) {
+        const buttons = document.querySelectorAll('.role-btn');
+        buttons.forEach(b => b.classList.remove('active'));
+        e.target.classList.add('active');
+        
+        const userInfo = document.getElementById('user-info');
+        
+        if (role === 'teacher') {
+            document.body.classList.add('teacher-mode');
+            userInfo.innerHTML = '<div class="user-avatar" style="background: linear-gradient(135deg, #dc2626, #991b1b); color: white;">ЗМ</div><span>Зульфия М.</span>';
+        } else {
+            document.body.classList.remove('teacher-mode');
+            userInfo.innerHTML = '<div class="user-avatar">ГБ</div><span>Булат Г.</span>';
+        }
+        document.getElementById('sidebar').classList.remove('open');
+    }
+    
+    function openModal(id) {
+        document.getElementById(id).classList.add('active');
+        document.body.style.overflow = 'hidden';
+    }
+    
+    function closeModal(id) {
+        document.getElementById(id).classList.remove('active');
+        document.body.style.overflow = '';
+    }
+    
+    function toggleSidebar() {
+        document.getElementById('sidebar').classList.toggle('open');
+    }
+    
+    function openStudentDetail(id) {
+        const detail = document.getElementById('student-detail-1');
+        detail.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        detail.style.boxShadow = '0 0 0 3px #dc2626';
+        setTimeout(() => {
+            detail.style.boxShadow = '0 1px 3px rgba(0,0,0,0.05)';
+        }, 2000);
+    }
+    
+    // Закрытие по клику на оверлей
+    document.querySelectorAll('.modal-overlay').forEach(overlay => {
+        overlay.addEventListener('click', function(e) {
+            if (e.target === this) {
+                this.classList.remove('active');
+                document.body.style.overflow = '';
+            }
+        });
+    });
+    
+    // Закрытие сайдбара при клике вне его на мобильных
+    document.addEventListener('click', function(e) {
+        const sidebar = document.getElementById('sidebar');
+        const burger = document.querySelector('.burger');
+        if (window.innerWidth <= 900 && 
+            !sidebar.contains(e.target) && 
+            !burger.contains(e.target) && 
+            sidebar.classList.contains('open')) {
+            sidebar.classList.remove('open');
+        }
+    });
+    
+    // Фильтры
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            this.classList.add('active');
+        });
+    });
+</script>
+
+</body>
+</html>
